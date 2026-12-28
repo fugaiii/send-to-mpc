@@ -83,7 +83,7 @@ Click `Install` and wait for it to finish. Then, continue with the installation.
 <details>
 <summary>Linux-based</summary>
 
-> NOTE
+> NOTE: 
 > Python almost always comes pre-installed on Linux-based OS's. If you do not have it, please consult Google.
 
 1. Open Terminal and run these commands:
@@ -116,10 +116,10 @@ openSUSE: `sudo zypper install git` <br>
 
 | Try this | Should happen |
 | :--- | :--- |
-| Pick a normal `.txt` or `.psv` | Prints the full path (absolute path) and CODE: 0; Clear. |
-| Pick a file with spaces or accents in its name | Prints the full path (absolute path) and CODE: 0; Clear. |
-| Pick an empty `.txt` | CODE: 4; Empty file. Hint: try selecting another file that is not empty |
-| Pick another type, like a photo (choose "All files") | CODE: 3; Not a supported file type. Hint: select a file ending in .txt or .psv |
-| Press Cancel | CODE: 1; Didn't select a file. Hint: select a file in the file picker |
+| Pick a normal `.txt` or `.psv` | Prints the full path (absolute path) and `CODE: 0; Clear.` |
+| Pick a file with spaces or accents in its name | Prints the full path (absolute path) and `CODE: 0; Clear.` |
+| Pick an empty `.txt` | `CODE: 4; Empty file. Hint: try selecting another file that is not empty` |
+| Pick another type, like a photo (choose "All files") | `CODE: 3; Not a supported file type. Hint: select a file ending in .txt or .psv` |
+| Press Cancel | `CODE: 1; Didn't select a file. Hint: select a file in the file picker` |
 
 </details>
