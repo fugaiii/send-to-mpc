@@ -83,7 +83,7 @@ Click `Install` and wait for it to finish. Then, continue with the installation.
 <details>
 <summary>Linux-based</summary>
 
-> [!NOTE]
+> NOTE
 > Python almost always comes pre-installed on Linux-based OS's. If you do not have it, please consult Google.
 
 1. Open Terminal and run these commands:
