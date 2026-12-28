@@ -110,6 +110,17 @@ openSUSE: `sudo zypper install git` <br>
 
 ---
 
+## Updating:
+All systems update the same way using these commands:
+<br>
+
+```
+cd send-to-mpc
+git pull
+```
+
+---
+
 <details>
 <summary>For testers</summary>
 <br>
