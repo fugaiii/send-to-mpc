@@ -3,7 +3,7 @@ A small Python script that renames files using a basic template
 
 `MPC_[object-name](_asteroids)_YYYY-MM-DD_[hrs-mins-secs].psv`
 
-## Install process
+## Install process:
 Choose your operating system:
 
 
@@ -26,7 +26,6 @@ If it says `3.15.3`, you can skip the second step.
 ```powershell
 git clone https://github.com/fugaiii/send-to-mpc.git
 cd send-to-mpc/dev
-py main.py
 ```
 <details>
 <summary>Don't have git installed?</summary>
@@ -61,7 +60,6 @@ If it says `3.15.3`, you can skip the second step.
 ```bash
 git clone https://github.com/fugaiii/send-to-mpc.git
 cd send-to-mpc/dev
-python3 main.py
 ```
 <details>
 <summary>Don't have git installed?</summary>
@@ -90,7 +88,6 @@ Click `Install` and wait for it to finish. Then, continue with the installation.
 ```bash
 git clone https://github.com/fugaiii/send-to-mpc.git
 cd send-to-mpc/dev
-python3 main.py
 ```
 <details>
 <summary>Don't have git installed?</summary>
@@ -107,6 +104,15 @@ openSUSE: `sudo zypper install git` <br>
 
 </details>
 </details>
+
+---
+
+## Running it:
+It is pretty much the same command inside send-to-mpc/dev
+<br>
+
+Windows: `py main.py` <br>
+macOS/Linux: `python3 main.py`
 
 ---
 
