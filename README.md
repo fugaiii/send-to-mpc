@@ -37,6 +37,8 @@ winget install --id Git.Git -e --source winget
 ```
 Wait for it to finish installing and then continue with the steps.
 
+Optional: check if git actually got installed. Run `git --version` to check; it should print the version if it's installed.
+
 </details>
 </details>
 
@@ -71,6 +73,8 @@ xcode-select --install
 ```
 Click `Install` and wait for it to finish. Then, continue with the installation.
 
+Optional: check if git actually got installed. Run `git --version` to check; it should print the version if it's installed.
+
 </details>
 </details>
 
@@ -84,7 +88,19 @@ Click `Install` and wait for it to finish. Then, continue with the installation.
 > NOTE: 
 > Python almost always comes pre-installed on Linux-based OS's. If you do not have it, please consult Google.
 
-1. Open Terminal and run these commands:
+1. Check if you have Zenity installed, as it is required by this program. Run `zenity --version`, if it prints the version, you can skip ahead to the second step.
+If it prints `command not found`, install Zenity using your package manager.
+
+Debian/Ubuntu/Linux Mint/Pop!_OS: `sudo apt update && sudo apt install zenity` <br>
+Fedora/RHEL/CentOS/AlmaLinux/Rocky Linux: `sudo dnf install zenity` <br>
+Arch/Manjaro: `sudo pacman -S zenity` <br>
+openSUSE: `sudo zypper install zenity` <br>
+Gentoo: `sudo emerge -a sys-apps/zenity` <br>
+Alpine: `sudo apk add zenity` <br>
+
+Optional: check if zenity actually got installed. Run `zenity --version` to check; it should print the version if it's installed.
+
+2. Open Terminal and run these commands:
 ```bash
 git clone https://github.com/fugaiii/send-to-mpc.git
 cd send-to-mpc/dev
@@ -93,14 +109,16 @@ cd send-to-mpc/dev
 <summary>Don't have git installed?</summary>
 <br>
 
-Check with `git --version`. <br>
+Install it using your package manager:
 
-If it prints `command not found`, install git using your package manager.
-
-Debian/Ubuntu/Linux Mint: `sudo apt update && sudo apt install git` <br>
-Fedora/RHEL: `sudo dnf install git` <br>
-Arch Linux: `sudo pacman -S git` <br>
+Debian/Ubuntu/Linux Mint/Pop!_OS: `sudo apt update && sudo apt install git` <br>
+Fedora/RHEL/CentOS/AlmaLinux/Rocky Linux: `sudo dnf install git` <br>
+Arch/Manjaro: `sudo pacman -S git` <br>
 openSUSE: `sudo zypper install git` <br>
+Gentoo: `sudo emerge -a dev-vcs/git` <br>
+Alpine: `sudo apk add git` <br>
+
+Optional: check if git actually got installed. Run `git --version` to check; it should print the version if it's installed.
 
 </details>
 </details>
