@@ -20,21 +20,20 @@ def pick_file():
             return None
         print("Tip: install zenity for a nicer file picker (Debian/Ubuntu: sudo apt install zenity)")
 
-    else:
-        selected_file = filedialog.askopenfilename(
-            title="Select file",
-            filetypes=[("Text and PSV files", "*.txt *.psv"),
-                        ("Text files", "*.txt"),
-                        ("PSV files", "*.psv"),
-                        ("All files", "*.*")]
-        )
+    selected_file = filedialog.askopenfilename(
+        title="Select file",
+        filetypes=[("Text and PSV files", "*.txt *.psv"),
+                    ("Text files", "*.txt"),
+                    ("PSV files", "*.psv"),
+                    ("All files", "*.*")]
+    )
 
-        if selected_file:
-            absolute_path = Path(selected_file).resolve()
-            return absolute_path
-        else:
-            print("No file selected")
-            return None
+    if selected_file:
+        absolute_path = Path(selected_file).resolve()
+        return absolute_path
+    else:
+        print("No file selected")
+        return None
 
 #<------------------------------------------------------>
 #----------------------MAIN CODE
@@ -53,7 +52,7 @@ while True:
     else:
         print("""Not a file/File is empty.
 Please try again.""")
-        break
+        sys.exit()
 
 print(path)
 

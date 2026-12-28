@@ -1,5 +1,125 @@
 # send-to-mpc
 A small Python script that renames files using a basic template
 
-<h2> The template: </h2>
-MPC_[object-name](_asteroids)_YYYY-MM-DD_[hrs-mins-secs].psv
+`MPC_[object-name](_asteroids)_YYYY-MM-DD_[hrs-mins-secs].psv`
+
+## Install process
+Choose your operating system:
+
+
+
+
+<details>
+<summary>Windows</summary>
+<br>
+1. Check your current Python version: open Terminal and check it with this:
+
+```powershell
+py --version
+```
+If it says `3.15.3`, you can skip the second step.
+
+2. Install Python install manager from the [Microsoft Store](https://apps.microsoft.com/detail/9nq7512cxl7t?ocid=webpdpshare) and install Python from there (even if Python is already installed; it might be outdated).
+   <br><small>**Note:** Outdated Python can have missing/old `tkinter`, which this program mainly uses.</small>
+
+3. Open Terminal and run these commands:
+```powershell
+git clone https://github.com/fugaiii/send-to-mpc.git
+cd send-to-mpc/dev
+py main.py
+```
+<details>
+<summary>Don't have git installed?</summary>
+<br>
+Run this command in the terminal:
+
+```powershell
+winget install --id Git.Git -e --source winget
+```
+Wait for it to finish installing and then continue with the steps.
+
+</details>
+</details>
+
+
+
+
+<details>
+<summary>macOS</summary>
+<br>
+1. Check your current Python version: open Terminal and check it with this:
+
+```bash
+python3 --version
+```
+If it says `3.15.3`, you can skip the second step.
+
+2. Install Python from the [Python download page](https://www.python.org/downloads/) (even if `python3` is already installed; it might be outdated).
+   <br><small>**Note:** Outdated Python can have missing/old `tkinter`, which this program mainly uses.</small>
+
+3. Open Terminal and run these commands:
+```bash
+git clone https://github.com/fugaiii/send-to-mpc.git
+cd send-to-mpc/dev
+python3 main.py
+```
+<details>
+<summary>Don't have git installed?</summary>
+<br>
+Run this command in the terminal:
+
+```bash
+xcode-select --install
+```
+Click `Install` and wait for it to finish. Then, continue with the installation.
+
+</details>
+</details>
+
+
+
+
+
+<details>
+<summary>Linux-based</summary>
+
+> [!NOTE]
+> Python almost always comes pre-installed on Linux-based OS's. If you do not have it, please consult Google.
+
+1. Open Terminal and run these commands:
+```bash
+git clone https://github.com/fugaiii/send-to-mpc.git
+cd send-to-mpc/dev
+python3 main.py
+```
+<details>
+<summary>Don't have git installed?</summary>
+<br>
+
+Check with `git --version`. <br>
+
+If it prints `command not found`, install git using your package manager.
+
+Debian/Ubuntu/Linux Mint: `sudo apt update && sudo apt install git` <br>
+Fedora/RHEL: `sudo dnf install git` <br>
+Arch Linux: `sudo pacman -S git` <br>
+openSUSE: `sudo zypper install git` <br>
+
+</details>
+</details>
+
+---
+
+<details>
+<summary>For testers</summary>
+<br>
+
+| Try this | Should happen |
+| :--- | :--- |
+| Pick a normal `.txt` or `.psv` | Prints the full path (absolute path) and CODE: 0; Clear. |
+| Pick a file with spaces or accents in its name | Prints the full path (absolute path) and CODE: 0; Clear. |
+| Pick an empty `.txt` | CODE: 4; Empty file. Hint: try selecting another file that is not empty |
+| Pick another type, like a photo (choose "All files") | CODE: 3; Not a supported file type. Hint: select a file ending in .txt or .psv |
+| Press Cancel | CODE: 1; Didn't select a file. Hint: select a file in the file picker |
+
+</details>
