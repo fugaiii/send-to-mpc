@@ -154,7 +154,7 @@ renamed_file = path.with_name(filename_together)
 try:
     path.replace(renamed_file)
 except OSError:
-    print("CODE: 8; Couldn't rename the file. Hint: check if its in-use (open), if the folder is equipped with all of the permissions, or, try a shorter object name.")
+    print("CODE: 8; Couldn't rename the file. Hint: close the file if it's open somewhere, check that you're allowed to change things in that folder, or try a shorter object name")
     sys.exit()
 
 print("CODE: 0; Clear.")
