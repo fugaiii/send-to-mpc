@@ -80,10 +80,10 @@ print(path)
 
 #check the path !!!!!very important yes
 while True:
-    verification = input("Is this the correct path? (y/n): ")
-    if verification.lower() == "y":
+    verification = input("Is this the correct path? (y/n): ").strip().lower()
+    if verification == "y":
         break
-    elif verification.lower() == "n":
+    elif verification == "n":
         sys.exit()
     else:
         print("CODE: 6; Invalid input. Hint: try again")
@@ -102,7 +102,7 @@ while True:
     if all(char in allowed_symbols for char in objects):
         fix = str.maketrans({" ": "-", "/": "-", "(": "-", ")": "-"})
         fixed_object = objects.translate(fix)
-        fixed_object = re.sub(r"-+", "-", fixed_object).strip("-")
+        fixed_object = re.sub(r"-+", "-", fixed_object).strip("-_")
         if not fixed_object: #fight against empty object names
             print("CODE: 6; Invalid input. Hint: try again")
             continue
@@ -115,11 +115,11 @@ print(fixed_object)
 
 #ask if there are asteroids
 while True:
-    asteroids = input("Any asteroids here? (y/n): ")
-    if asteroids.lower() == "y":
+    asteroids = input("Any asteroids here? (y/n): ").strip().lower()
+    if asteroids == "y":
         asteroids_bool = True
         break
-    elif asteroids.lower() == "n":
+    elif asteroids == "n":
         asteroids_bool = False
         break
     else:
@@ -139,10 +139,10 @@ print(filename_together)
 
 #check everything
 while True:
-    verification_2 = input("Is everything right? (y/n): ")
-    if verification_2.lower() == "y":
+    verification_2 = input("Is everything right? (y/n): ").strip().lower()
+    if verification_2 == "y":
         break
-    elif verification_2.lower() == "n":
+    elif verification_2 == "n":
         sys.exit()
     else:
         print("CODE: 6; Invalid input. Hint: try again")
@@ -151,5 +151,10 @@ while True:
 
 #rename
 renamed_file = path.with_name(filename_together)
-path.replace(renamed_file)
+try:
+    path.replace(renamed_file)
+except OSError:
+    print("CODE: 8; Couldn't rename the file. Hint: check if its in-use (open), if the folder is equipped with all of the permissions, or, try a shorter object name.")
+    sys.exit()
+
 print("CODE: 0; Clear.")
