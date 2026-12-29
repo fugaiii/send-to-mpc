@@ -103,6 +103,9 @@ while True:
         fix = str.maketrans({" ": "-", "/": "-", "(": "-", ")": "-"})
         fixed_object = objects.translate(fix)
         fixed_object = re.sub(r"-+", "-", fixed_object).strip("-")
+        if not fixed_object: #fight against empty object names
+            print("CODE: 6; Invalid input. Hint: try again")
+            continue
         break
     else:
         print("CODE: 7; Invalid characters. Hint: use only English letters, numbers, spaces, -, _, /, (, )")
@@ -125,8 +128,8 @@ while True:
         continue
 
 #put everything together
-time = datetime.now()
-filename_time = time.strftime("_%Y-%m-%d_%H-%M-%S")
+now = datetime.now()
+filename_time = now.strftime("_%Y-%m-%d_%H-%M-%S")
 if asteroids_bool:
     name = f"_{fixed_object}_asteroids"
     filename_together = f"MPC{name}{filename_time}.psv"
