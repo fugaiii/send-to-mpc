@@ -78,8 +78,9 @@ while True:
 
 print(path)
 
+#check the path !!!!!very important yes
 while True:
-    verification = input(f"Is this the correct path? (y/n): ")
+    verification = input("Is this the correct path? (y/n): ")
     if verification.lower() == "y":
         break
     elif verification.lower() == "n":
@@ -89,11 +90,8 @@ while True:
         time.sleep(1)
         continue
 
-filepath = path.parent
-filename = path.name
-
+#add the object name
 allowed_symbols = list(string.ascii_letters) + list(string.digits) + ["-", "_", "/", "(", ")", " "]
-
 while True:
     objects = input("What's the object that's being observed here? (write the name as normal, only ENG) - ")
 
@@ -108,9 +106,11 @@ while True:
         break
     else:
         print("CODE: 7; Invalid characters. Hint: use only English letters, numbers, spaces, -, _, /, (, )")
+        continue
 
 print(fixed_object)
 
+#ask if there are asteroids
 while True:
     asteroids = input("Any asteroids here? (y/n): ")
     if asteroids.lower() == "y":
@@ -124,13 +124,29 @@ while True:
         time.sleep(1)
         continue
 
+#put everything together
 time = datetime.now()
 filename_time = time.strftime("_%Y-%m-%d_%H-%M-%S")
-
 if asteroids_bool:
-    name = f"{fixed_object}_asteroids"
-    filename_together = f"MPC_{name}{filename_time}.psv"
+    name = f"_{fixed_object}_asteroids"
+    filename_together = f"MPC{name}{filename_time}.psv"
 else:
     filename_together = f"MPC_{fixed_object}{filename_time}.psv"
-
 print(filename_together)
+
+#check everything
+while True:
+    verification_2 = input("Is everything right? (y/n): ")
+    if verification_2.lower() == "y":
+        break
+    elif verification_2.lower() == "n":
+        sys.exit()
+    else:
+        print("CODE: 6; Invalid input. Hint: try again")
+        time.sleep(1)
+        continue
+
+#rename
+renamed_file = path.with_name(filename_together)
+path.replace(renamed_file)
+print("CODE: 0; Clear.")
