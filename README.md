@@ -12,7 +12,7 @@ Choose your operating system:
 <details>
 <summary>Windows</summary>
 <br>
-1. Check your current Python version: open Terminal and check it with this:
+1. Check your current Python version: open Powershell and check it with this:
 
 ```powershell
 py --version
@@ -30,14 +30,14 @@ cd send-to-mpc/dev
 <details>
 <summary>Don't have git installed?</summary>
 <br>
-Run this command in the terminal:
+Run this command in Powershell:
 
 ```powershell
 winget install --id Git.Git -e --source winget
 ```
 Wait for it to finish installing and then continue with the steps.
 
-Optional: check if git actually got installed. Run `git --version` to check; it should print the version if it's installed.
+Optional: check if git actually got installed. Close this terminal, open a new one, and run `git --version` to check; it should print the version if it's installed.
 
 </details>
 </details>
