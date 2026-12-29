@@ -25,7 +25,7 @@ If it says `3.10` or newer, you can skip the second step.
 
 3. Open Terminal and run these commands:
 ```powershell
-git clone https://github.com/fugaiii/send-to-mpc.git
+git clone https://github.com/krumvy/send-to-mpc.git
 cd send-to-mpc/dev
 ```
 <details>
@@ -62,7 +62,7 @@ If it says `3.10` or newer, you can skip the second step.
 
 3. Open Terminal and run these commands:
 ```bash
-git clone https://github.com/fugaiii/send-to-mpc.git
+git clone https://github.com/krumvy/send-to-mpc.git
 cd send-to-mpc/dev
 ```
 <details>
@@ -104,7 +104,7 @@ Optional: check if zenity actually got installed. Run `zenity --version` to chec
 
 2. Open Terminal and run these commands:
 ```bash
-git clone https://github.com/fugaiii/send-to-mpc.git
+git clone https://github.com/krumvy/send-to-mpc.git
 cd send-to-mpc/dev
 ```
 <details>
