@@ -1,8 +1,14 @@
+#import stuff ok ok
+
 import tkinter as tk
 from tkinter import filedialog
-
 from pathlib import Path
+
+import string
+import re
+
 from datetime import datetime
+import time
 
 import sys
 import shutil
@@ -10,6 +16,7 @@ import subprocess
 
 #<------------------------------>
 
+#file picker; check for linux' file picker cuz ahhhh it's complicated and i no no want it ugly
 def pick_file():
     if sys.platform == "linux":
         if shutil.which("zenity"):
@@ -20,6 +27,7 @@ def pick_file():
             return None
         print("CODE: 5; Zenity absent on system. Hint: install Zenity the file picker (see README)")
 
+    #which file types to accept
     selected_file = filedialog.askopenfilename(
         title="Select file",
         filetypes=[("Text and PSV files", "*.txt *.psv"),
@@ -28,6 +36,7 @@ def pick_file():
                     ("All files", "*.*")]
     )
 
+    #give back the path (if it's there)
     if selected_file:
         absolute_path = Path(selected_file).resolve()
         return absolute_path
@@ -36,9 +45,12 @@ def pick_file():
 
 #<---------------------MAIN CODE------------------------>
 
+#a secret window that doesn't actually exist
 root = tk.Tk()
 root.withdraw()
 
+#torture the user; i had fun coming up with all these error codes btw
+#seriously tho, just checks for bad formats, empty files, etc
 while True:
     test = pick_file()
     if test is None:
@@ -54,18 +66,71 @@ while True:
         print("CODE: 4; Empty file. Hint: try selecting another file that is not empty")
         sys.exit()
 
+    #main check
     elif test.is_file() and test.stat().st_size != 0 and test.suffix.lower() in (".txt", ".psv"):
         print("CODE: 0; Clear.")
         path = test
         break
 
     else:
-        print("Unknown code.")
+        print("Unknown code. Contact the developer.") #oop
         sys.exit()
-
 
 print(path)
 
+while True:
+    verification = input(f"Is this the correct path? (y/n): ")
+    if verification.lower() == "y":
+        break
+    elif verification.lower() == "n":
+        sys.exit()
+    else:
+        print("CODE: 6; Invalid input. Hint: try again")
+        time.sleep(1)
+        continue
 
-#time = datetime.now()
-#filename_time = time.strftime("%Y-%m-%d_%H-%M-%S")
+filepath = path.parent
+filename = path.name
+
+allowed_symbols = list(string.ascii_letters) + list(string.digits) + ["-", "_", "/", "(", ")", " "]
+
+while True:
+    objects = input("What's the object that's being observed here? (write the name as normal, only ENG) - ")
+
+    if not objects:
+        print("CODE: 6; Invalid input. Hint: try again")
+        continue
+
+    if all(char in allowed_symbols for char in objects):
+        fix = str.maketrans({" ": "-", "/": "-", "(": "-", ")": "-"})
+        fixed_object = objects.translate(fix)
+        fixed_object = re.sub(r"-+", "-", fixed_object).strip("-")
+        break
+    else:
+        print("CODE: 7; Invalid characters. Hint: use only English letters, numbers, spaces, -, _, /, (, )")
+
+print(fixed_object)
+
+while True:
+    asteroids = input("Any asteroids here? (y/n): ")
+    if asteroids.lower() == "y":
+        asteroids_bool = True
+        break
+    elif asteroids.lower() == "n":
+        asteroids_bool = False
+        break
+    else:
+        print("CODE: 6; Invalid input. Hint: try again")
+        time.sleep(1)
+        continue
+
+time = datetime.now()
+filename_time = time.strftime("_%Y-%m-%d_%H-%M-%S")
+
+if asteroids_bool:
+    name = f"{fixed_object}_asteroids"
+    filename_together = f"MPC_{name}{filename_time}.psv"
+else:
+    filename_together = f"MPC_{fixed_object}{filename_time}.psv"
+
+print(filename_together)
